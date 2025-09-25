@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+service ExamService {
+  rpc CheatCheck(CheatRequest) returns (CheatResponse);
+}
+
+message CheatRequest {
+  string roll_no = 1;
+}
+
+message CheatResponse {
+  string message = 1;
+}

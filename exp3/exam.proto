@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+// This service is used for communication between the Cheating and Teacher servers.
+service ExamService {
+  // RPC for a client to check for cheating.
+  rpc CheatCheck(CheatRequest) returns (CheatResponse);
+
+  // RPC for the Cheating server to update the Teacher server.
+  rpc UpdateTeacher(TeacherRequest) returns (TeacherResponse);
+}
+
+// Request message for CheatCheck.
+message CheatRequest {
+  int32 roll_no = 1;
+}
+
+// Response message for CheatCheck.
+message CheatResponse {
+  string message = 1;
+  int32 counter = 2;
+}
+
+// Request message for UpdateTeacher.
+message TeacherRequest {
+  int32 roll_no = 1;
+  int32 counter = 2;
+}
+
+// Response message for UpdateTeacher.
+message TeacherResponse {
+  string status = 1;
+}
